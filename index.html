@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escuela Segura | U.E. Enrique Ponce Luque</title>
+  <style>
+    :root {
+      --azul: #0f4c81;
+      --azul-claro: #e8f1fb;
+      --rojo: #d62828;
+      --rojo-claro: #fff0f0;
+      --verde: #2e7d32;
+      --gris: #475569;
+      --borde: #dbe4ee;
+      --fondo: #f5f7fb;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+      color: #10213a;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--fondo);
+      box-shadow: 0 0 20px rgba(15, 76, 129, 0.12);
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--azul), #1f6fb2);
+      color: white;
+      padding: 20px 18px 24px;
+    }
+
+    .header h1 { margin: 0 0 6px; font-size: 1.25rem; }
+    .header p { margin: 0; opacity: 0.95; font-size: 0.95rem; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 12px 12px 0;
+    }
+
+    .tab-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 6px;
+      background: white;
+      color: var(--gris);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .tab-btn.active {
+      background: var(--azul);
+      color: white;
+    }
+
+    .content {
+      padding: 16px;
+      display: none;
+    }
+
+    .content.active { display: block; }
+
+    .card {
+      background: white;
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.06);
+    }
+
+    .card h2, .card h3 { margin-top: 0; font-size: 1rem; }
+    .muted { color: var(--gris); font-size: 0.92rem; }
+
+    .grid { display: grid; gap: 10px; }
+    .grid.two { grid-template-columns: 1fr 1fr; }
+
+    .quick-card {
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid var(--borde);
+      background: #fbfdff;
+    }
+
+    .quick-card strong { display: block; margin-bottom: 6px; }
+
+    .sos-btn {
+      width: 100%;
+      border: none;
+      border-radius: 20px;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--rojo), #f03b3b);
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(214, 40, 40, 0.25);
+    }
+
+    .sos-btn:active { transform: scale(0.98); }
+
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--rojo-claro);
+      color: #7a1212;
+      font-size: 0.92rem;
+    }
+
+    .input, .select, textarea {
+      width: 100%;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font: inherit;
+      background: white;
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--azul);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 4px 8px;
+      background: var(--azul-claro);
+      color: var(--azul);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .auth-screen {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .auth-card, .hero-card {
+      background: white;
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.06);
+    }
+
+    .auth-card h2 { margin-top: 0; margin-bottom: 8px; }
+    .auth-card p, .hero-card p { margin-top: 0; color: var(--gris); }
+    .field { display: grid; gap: 6px; margin-bottom: 10px; }
+    .field label { font-size: 0.9rem; font-weight: 600; color: var(--gris); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      background: white;
+    }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn.secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .link-btn {
+      border: none;
+      background: none;
+      color: var(--azul);
+      font-weight: 700;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 8px;
+      background: var(--azul-claro);
+      color: var(--azul);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 440px);
+      display: grid;
+      gap: 8px;
+      z-index: 20;
+    }
+
+    .toast {
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: white;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+    }
+
+    .toast.success { background: var(--verde); }
+    .toast.error { background: var(--rojo); }
+    .toast.info { background: var(--azul); }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    .item-list { display: grid; gap: 8px; }
+    .item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fbfdff;
+      border: 1px solid var(--borde);
+      font-size: 0.92rem;
+    }
+
+    .item strong { display: block; margin-bottom: 4px; }
+    .ok { color: var(--verde); font-weight: 600; }
+    .warn { color: var(--rojo); font-weight: 600; }
+
+    @media (min-width: 600px) {
+      body { padding: 24px 0; }
+      .app { border-radius: 24px; overflow: hidden; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app"></div>
+  <script>
+    const appData = {
+      title: 'Escuela Segura',
+      subtitle: 'Unidad Educativa Enrique Ponce Luque',
+      tabs: [
+        { id: 'home', label: 'Inicio' },
+        { id: 'sos', label: 'SOS' },
+        { id: 'chat', label: 'Mensajes' },
+        { id: 'report', label: 'Reportar' },
+        { id: 'alerts', label: 'Alertas' }
+      ],
+      quickCards: [
+        { title: '🆘 SOS', text: 'Alerta inmediata al equipo de seguridad.' },
+        { title: '💬 Mensajes', text: 'Canal directo con docentes y DECE.' },
+        { title: '📢 Reporte', text: 'Denuncia incidentes de acoso o riesgo.' },
+        { title: '🔔 Avisos', text: 'Recibe novedades importantes del colegio.' }
+      ],
+      tips: ['Mantén calma', 'Informa a tiempo', 'Protege tu ubicación', 'Busca ayuda de un adulto'],
+      messages: [
+        { author: 'Docente de orientación', text: 'Tu mensaje fue recibido. Te apoyaremos en 10 minutos.' },
+        { author: 'DECE', text: 'Recuerda acudir a la oficina de consejería si necesitas orientación.' },
+        { author: 'Administración', text: 'Se ha publicado un aviso importante sobre protocolo de seguridad.' }
+      ]
+    };
+
+    const STORAGE_KEYS = {
+      users: 'school_safe_users',
+      session: 'school_safe_session',
+      reports: 'school_safe_reports',
+      notifications: 'school_safe_notifications'
+    };
+
+    const state = {
+      user: null,
+      activeTab: 'home',
+      toast: null
+    };
+
+    function createElement(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined && text !== null) el.textContent = text;
+      return el;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getStored(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (error) {
+        return fallback;
+      }
+    }
+
+    function setStored(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function getUsers() {
+      const users = getStored(STORAGE_KEYS.users, []);
+      if (users.length) return users;
+      const demoUsers = [{ email: 'estudiante@upepl.edu.ec', password: '123456', name: 'Ana Torres' }];
+      setStored(STORAGE_KEYS.users, demoUsers);
+      return demoUsers;
+    }
+
+    function saveUsers(users) {
+      setStored(STORAGE_KEYS.users, users);
+    }
+
+    function getReports() {
+      return getStored(STORAGE_KEYS.reports, []);
+    }
+
+    function saveReports(reports) {
+      setStored(STORAGE_KEYS.reports, reports);
+    }
+
+    function getNotifications() {
+      const items = getStored(STORAGE_KEYS.notifications, []);
+      if (items.length) return items;
+      const defaults = [{ id: 1, title: 'Bienvenida', text: 'Tu canal de seguridad ya está activo.', type: 'info' }];
+      setStored(STORAGE_KEYS.notifications, defaults);
+      return defaults;
+    }
+
+    function saveNotifications(items) {
+      setStored(STORAGE_KEYS.notifications, items);
+    }
+
+    function addNotification(title, text, type = 'info') {
+      const notifications = getNotifications();
+      notifications.unshift({ id: Date.now(), title, text, type });
+      saveNotifications(notifications.slice(0, 6));
+    }
+
+    function showToast(message, type = 'info') {
+      state.toast = { message, type };
+      render();
+      window.setTimeout(() => {
+        if (state.toast && state.toast.message === message) {
+          state.toast = null;
+          render();
+        }
+      }, 2200);
+    }
+
+    function signIn(email, password) {
+      const users = getUsers();
+      const found = users.find((user) => user.email.toLowerCase() === email.toLowerCase() && user.password === password);
+      if (!found) {
+        throw new Error('Credenciales inválidas. Prueba con estudiante@upepl.edu.ec / 123456');
+      }
+      state.user = { email: found.email, name: found.name };
+      setStored(STORAGE_KEYS.session, state.user);
+      showToast('Sesión iniciada correctamente', 'success');
+    }
+
+    function signUp(name, email, password) {
+      const users = getUsers();
+      if (users.some((user) => user.email.toLowerCase() === email.toLowerCase())) {
+        throw new Error('Ese correo ya está registrado.');
+      }
+      const newUser = { name, email, password };
+      users.push(newUser);
+      saveUsers(users);
+      state.user = { email: newUser.email, name: newUser.name };
+      setStored(STORAGE_KEYS.session, state.user);
+      showToast('Cuenta creada. Bienvenido/a.', 'success');
+    }
+
+    function logout() {
+      state.user = null;
+      localStorage.removeItem(STORAGE_KEYS.session);
+      state.toast = null;
+      render();
+    }
+
+    function renderAuth(app) {
+      const screen = createElement('div', 'auth-screen');
+      const card = createElement('div', 'auth-card');
+      const title = createElement('h2');
+      title.textContent = 'Acceso seguro';
+      const intro = createElement('p');
+      intro.textContent = 'Ingresa a la app de comunicación escolar para proteger a los estudiantes.';
+      const form = createElement('form');
+
+      const emailField = createElement('div', 'field');
+      const emailLabel = createElement('label');
+      emailLabel.textContent = 'Correo institucional';
+      const emailInput = createElement('input');
+      emailInput.type = 'email';
+      emailInput.placeholder = 'estudiante@upepl.edu.ec';
+      emailField.append(emailLabel, emailInput);
+
+      const passwordField = createElement('div', 'field');
+      const passwordLabel = createElement('label');
+      passwordLabel.textContent = 'Contraseña';
+      const passwordInput = createElement('input');
+      passwordInput.type = 'password';
+      passwordInput.placeholder = 'Tu contraseña';
+      passwordField.append(passwordLabel, passwordInput);
+
+      const nameField = createElement('div', 'field');
+      const nameLabel = createElement('label');
+      nameLabel.textContent = 'Nombre completo';
+      const nameInput = createElement('input');
+      nameInput.type = 'text';
+      nameInput.placeholder = 'Tu nombre';
+      nameField.append(nameLabel, nameInput);
+      nameField.style.display = 'none';
+
+      const buttonRow = createElement('div', 'btn-row');
+      const submitBtn = createElement('button', 'btn');
+      submitBtn.type = 'submit';
+      submitBtn.textContent = 'Ingresar';
+      const switchBtn = createElement('button', 'btn secondary');
+      switchBtn.type = 'button';
+      switchBtn.textContent = 'Crear cuenta';
+      buttonRow.append(submitBtn, switchBtn);
+
+      const hint = createElement('p');
+      hint.innerHTML = 'Demo: <strong>estudiante@upepl.edu.ec</strong> / <strong>123456</strong>';
+
+      let mode = 'login';
+      switchBtn.addEventListener('click', () => {
+        mode = mode === 'login' ? 'register' : 'login';
+        nameField.style.display = mode === 'register' ? 'block' : 'none';
+        submitBtn.textContent = mode === 'login' ? 'Ingresar' : 'Registrar';
+        switchBtn.textContent = mode === 'login' ? 'Crear cuenta' : 'Ya tengo cuenta';
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+        try {
+          if (mode === 'login') {
+            signIn(email, password);
+          } else {
+            const name = nameInput.value.trim();
+            if (!name) throw new Error('Ingresa tu nombre completo.');
+            signUp(name, email, password);
+          }
+        } catch (error) {
+          showToast(error.message, 'error');
+        }
+      });
+
+      form.append(emailField, passwordField, nameField, buttonRow, hint);
+      card.append(title, intro, form);
+      screen.append(card);
+      app.appendChild(screen);
+    }
+
+    function renderHome(section) {
+      const card1 = createElement('div', 'card');
+      const title = createElement('h2');
+      title.textContent = `Bienvenido ${state.user?.name || 'estudiante'}`;
+      const subtitle = createElement('p', 'muted');
+      subtitle.textContent = 'Tu comunicación segura y rápida está activa para apoyar la convivencia y la protección institucional.';
+      const hero = createElement('div', 'hero-card');
+      hero.innerHTML = '<strong>Acceso completo</strong><p>Login, reportes y alertas en una sola experiencia.</p>';
+      const grid = createElement('div', 'grid two');
+      appData.quickCards.forEach((item) => {
+        const quickCard = createElement('div', 'quick-card');
+        const strong = createElement('strong');
+        strong.textContent = item.title;
+        const span = createElement('span');
+        span.textContent = item.text;
+        quickCard.append(strong, span);
+        grid.appendChild(quickCard);
+      });
+      card1.append(title, subtitle, hero, grid);
+
+      const card2 = createElement('div', 'card');
+      const title2 = createElement('h3');
+      title2.textContent = 'Consejos de seguridad';
+      const chips = createElement('div');
+      appData.tips.forEach((tip) => {
+        const chip = createElement('span', 'chip');
+        chip.textContent = tip;
+        chips.appendChild(chip);
+      });
+      card2.append(title2, chips);
+
+      const card3 = createElement('div', 'card');
+      const notifTitle = createElement('h3');
+      notifTitle.textContent = 'Notificaciones recientes';
+      const list = createElement('div', 'item-list');
+      getNotifications().slice(0, 3).forEach((item) => {
+        const notif = createElement('div', 'item');
+        const strong = createElement('strong');
+        strong.textContent = item.title;
+        const content = createElement('div');
+        content.textContent = item.text;
+        notif.append(strong, content);
+        list.appendChild(notif);
+      });
+      card3.append(notifTitle, list);
+
+      section.append(card1, card2, card3);
+    }
+
+    function renderSos(section) {
+      const card = createElement('div', 'card');
+      const title = createElement('h2');
+      title.textContent = 'Botón de emergencia';
+      const text = createElement('p', 'muted');
+      text.textContent = 'Presiona solo en una situación real de riesgo. La alerta llegará al personal de seguridad y al DECE.';
+      const button = createElement('button', 'sos-btn');
+      button.textContent = '🚨 Enviar alerta SOS';
+      const status = createElement('div', 'status');
+      status.id = 'sos-status';
+      status.textContent = 'Esperando confirmación para compartir tu ubicación.';
+      button.addEventListener('click', () => {
+        status.textContent = 'Se está enviando la alerta a seguridad y DECE...';
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              const { latitude, longitude } = position.coords;
+              status.innerHTML = `Alerta enviada. Ubicación registrada: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}.`;
+              addNotification('Alerta SOS enviada', `Ubicación: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`, 'error');
+              showToast('Alerta enviada al equipo institucional', 'error');
+            },
+            () => {
+              status.textContent = 'La alerta fue registrada, pero no se pudo obtener tu ubicación en este momento.';
+              addNotification('SOS registrado', 'Se notificó a seguridad sin ubicación precisa.', 'info');
+              showToast('SOS registrado. Se notificó al equipo.', 'info');
+            }
+          );
+        } else {
+          status.textContent = 'La alerta fue registrada, pero el navegador no admite geolocalización.';
+          addNotification('SOS registrado', 'El navegador no admite geolocalización.', 'info');
+          showToast('SOS registrado. Se notificó al equipo.', 'info');
+        }
+      });
+      card.append(title, text, button, status);
+      section.appendChild(card);
+    }
+
+    function renderChat(section) {
+      const card = createElement('div', 'card');
+      const title = createElement('h2');
+      title.textContent = 'Mensajería institucional';
+      const list = createElement('div', 'item-list');
+      appData.messages.forEach((item) => {
+        const message = createElement('div', 'item');
+        const strong = createElement('strong');
+        strong.textContent = item.author;
+        const content = createElement('div');
+        content.textContent = item.text;
+        message.append(strong, content);
+        list.appendChild(message);
+      });
+      card.append(title, list);
+      section.appendChild(card);
+    }
+
+    function renderReport(section) {
+      const card = createElement('div', 'card');
+      const title = createElement('h2');
+      title.textContent = 'Reportar incidente';
+      const form = createElement('form');
+      form.innerHTML = `
+        <div class="field">
+          <label>Tipo de situación</label>
+          <select class="select" name="tipo" required>
+            <option value="">Selecciona una situación</option>
+            <option value="Acoso">Acoso o intimidación</option>
+            <option value="Peligro">Peligro inmediato</option>
+            <option value="Salud">Emergencia de salud</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Lugar o aula</label>
+          <input class="input" type="text" name="lugar" placeholder="Lugar o aula" required />
+        </div>
+        <div class="field">
+          <label>Detalle</label>
+          <textarea name="detalle" placeholder="Describe lo ocurrido" required></textarea>
+        </div>
+        <button class="btn" type="submit">Enviar reporte</button>
+      `;
+      const list = createElement('div', 'item-list');
+      const reports = getReports();
+      function renderReports() {
+        if (!reports.length) {
+          list.innerHTML = '<div class="item">Aún no hay reportes registrados.</div>';
+          return;
+        }
+        list.innerHTML = reports.map((item) => `
+          <div class="item">
+            <strong>${escapeHtml(item.tipo)} • ${escapeHtml(item.lugar)}</strong>
+            <div>${escapeHtml(item.detalle)}</div>
+          </div>
+        `).join('');
+      }
+      renderReports();
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        reports.unshift({ ...data, fecha: new Date().toLocaleString('es-EC') });
+        saveReports(reports.slice(0, 6));
+        addNotification('Reporte enviado', `${data.tipo} en ${data.lugar}`, 'info');
+        showToast('Reporte enviado correctamente', 'success');
+        renderReports();
+        form.reset();
+      });
+      card.append(title, form, list);
+      section.appendChild(card);
+    }
+
+    function renderAlerts(section) {
+      const card = createElement('div', 'card');
+      const title = createElement('h2');
+      title.textContent = 'Alertas recientes';
+      const list = createElement('div', 'item-list');
+      getNotifications().forEach((item) => {
+        const alertItem = createElement('div', 'item');
+        const strong = createElement('strong');
+        strong.textContent = item.title;
+        const span = createElement('span');
+        span.className = item.type === 'error' ? 'warn' : 'ok';
+        span.textContent = item.text;
+        alertItem.append(strong, span);
+        list.appendChild(alertItem);
+      });
+      card.append(title, list);
+      section.appendChild(card);
+    }
+
+    function renderMain(app) {
+      const wrapper = createElement('div', 'app');
+      const header = createElement('header', 'header');
+      const h1 = createElement('h1');
+      h1.textContent = appData.title;
+      const p = createElement('p');
+      p.textContent = appData.subtitle;
+      const topbar = createElement('div', 'topbar');
+      const badge = createElement('span', 'badge');
+      badge.textContent = `Hola, ${state.user?.name || 'Usuario'}`;
+      const logoutBtn = createElement('button', 'link-btn');
+      logoutBtn.textContent = 'Cerrar sesión';
+      logoutBtn.addEventListener('click', logout);
+      topbar.append(badge, logoutBtn);
+      header.append(h1, p, topbar);
+
+      const nav = createElement('nav', 'tabs');
+      nav.setAttribute('aria-label', 'Navegación principal');
+      appData.tabs.forEach((tab) => {
+        const button = createElement('button', 'tab-btn');
+        button.textContent = tab.label;
+        button.dataset.tab = tab.id;
+        if (state.activeTab === tab.id) button.classList.add('active');
+        button.addEventListener('click', () => {
+          state.activeTab = tab.id;
+          render();
+        });
+        nav.appendChild(button);
+      });
+
+      const sections = createElement('div');
+      sections.className = 'sections';
+      const section = createElement('section', 'content active');
+      if (state.activeTab === 'home') renderHome(section);
+      if (state.activeTab === 'sos') renderSos(section);
+      if (state.activeTab === 'chat') renderChat(section);
+      if (state.activeTab === 'report') renderReport(section);
+      if (state.activeTab === 'alerts') renderAlerts(section);
+      sections.appendChild(section);
+
+      wrapper.append(header, nav, sections);
+      app.appendChild(wrapper);
+
+      if (state.toast) {
+        const stack = createElement('div', 'toast-stack');
+        const toast = createElement('div', `toast ${state.toast.type}`);
+        toast.textContent = state.toast.message;
+        stack.appendChild(toast);
+        app.appendChild(stack);
+      }
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      app.innerHTML = '';
+      if (!state.user) {
+        renderAuth(app);
+        return;
+      }
+      renderMain(app);
+    }
+
+    const savedSession = getStored(STORAGE_KEYS.session, null);
+    if (savedSession) {
+      state.user = savedSession;
+    }
+
+    render();
+  </script>
+</body>
+</html>
